@@ -4,6 +4,18 @@ Aplikasi Flutter & Web cerdas yang menggabungkan model **LiteRT (TensorFlow Lite
 
 ---
 
+## 🙏 UCAPAN TERIMA KASIH UNTUK REVIEWER
+
+> **Kepada Tim Reviewer yang Terhormat,**
+>
+> Terima kasih banyak atas kesabaran, kejelian, dan ketelitian Anda dalam mereview proyek *Food Recognizer App* ini. Masukan dan catatan perbaikan yang Anda berikan sangat berharga bagi saya untuk terus belajar dan memperbaiki kualitas kode serta konfigurasi proyek.
+>
+> Mohon maaf atas kendala build Gradle pada pengiriman sebelumnya. Seluruh konfigurasi build Android (termasuk berkas `gradle-wrapper.jar`, `.gitignore`, dan skrip `gradlew`) kini telah diperbaiki sepenuhnya. Semoga submission perbaikan ini dapat berjalan lancar di lingkungan pengujian Anda.
+>
+> Salam hangat & selamat mereview! 🚀
+
+---
+
 ## 📌 CATATAN PENTING & INTRUKSI LENGKAP UNTUK REVIEWER (REVIEWER GUIDE)
 
 ### 🚨 Penjelasan Terkait Error `org.gradle.wrapper.GradleWrapperMain` & Perbaikannya
@@ -72,8 +84,8 @@ gradle assembleDebug
 ### 2. Panduan Setup Pertama Kali
 ```bash
 # 1. Clone repositori ini
-git clone https://github.com/username/food-recognizer-app.git
-cd food-recognizer-app
+git clone https://github.com/acehcoindev/Pendeteksi-makanan-halal-AI.git
+cd Pendeteksi-makanan-halal-AI
 
 # 2. Salin berkas konfigurasi lingkungan
 cp .env.example .env

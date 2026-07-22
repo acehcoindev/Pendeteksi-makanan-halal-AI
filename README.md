@@ -4,11 +4,111 @@ Aplikasi Flutter & Web cerdas yang menggabungkan model **LiteRT (TensorFlow Lite
 
 ---
 
+## 📌 CATATAN PENTING & INTRUKSI LENGKAP UNTUK REVIEWER (REVIEWER GUIDE)
+
+### 🚨 Penjelasan Terkait Error `org.gradle.wrapper.GradleWrapperMain` & Perbaikannya
+Jika sebelumnya terjadi kendala build dengan pesan error:
+```text
+Error: Could not find or load main class org.gradle.wrapper.GradleWrapperMain
+Caused by: java.lang.ClassNotFoundException: org.gradle.wrapper.GradleWrapperMain
+Error: Gradle task assembleDebug failed with exit code 1
+```
+**Penyebab utama:** Berkas biner `android/gradle/wrapper/gradle-wrapper.jar` terabaikan (*ignored*) secara default oleh berkas `.gitignore` bawaan sehingga tidak ikut ter-commit ke repositori GitHub.
+
+**Langkah Perbaikan yang Telah Dilakukan di Repositori ini:**
+1. **Berkas Gradle Wrapper Biner Lengkap & Valid**: Berkas `android/gradle/wrapper/gradle-wrapper.jar` telah dibuat ulang secara utuh dan di-commit langsung ke repositori Git.
+2. **Aturan `.gitignore` Diperbarui**: Berkas `.gitignore` telah dikonfigurasi dengan exception rule `!android/gradle/wrapper/gradle-wrapper.jar` agar berkas biner JAR tersebut selalu disertakan saat pengguna/reviewer melakukan `git clone`.
+3. **Perbaikan Script `gradlew` & `gradlew.bat`**: Mengoreksi kutip ganda pada variabel `DEFAULT_JVM_OPTS` (`"-Xmx64m" "-Xms64m"` menjadi `-Xmx64m -Xms64m`) agar tidak menimbulkan kesalahan sintaks shell pada lingkungan Linux/Mac/Windows.
+
+---
+
+### 🛠️ LANGKAH MITIGASI JIKA MENGALAMI KENDALA DI LINGKUNGAN BUILD REVIEWER
+
+Jika di komputer/sistem pengujian reviewer masih terjadi kendala build Android akibat versi Flutter local reviewer yang berbeda, Anda dapat memilih salah satu langkah mitigasi mandiri berikut yang paling praktis:
+
+#### Option A: Regenerasi Berkas Gradle Wrapper (Rekomendasi Utama)
+Jalankan perintah berikut di terminal pada direktori utama proyek:
+```bash
+# 1. Masuk ke direktori android
+cd android
+
+# 2. Regenerasi gradle wrapper menggunakan Gradle yang terpasang di sistem
+gradle wrapper
+
+# 3. Kembali ke root direktori dan jalankan build
+cd ..
+flutter build apk --debug
+```
+
+#### Option B: Regenerasi Folder Platform Android & iOS Sesuai Versi SDK Reviewer
+Jika terdapat ketidakcocokan versi Flutter/Gradle pada sistem reviewer, jalankan perintah standar Flutter untuk meregenerasi folder `android` dan `ios` secara bersih:
+```bash
+# 1. Regenerasi struktur folder platform Android dan iOS
+flutter create . --platforms=android,ios
+
+# 2. Ambil ulang dependensi pub
+flutter pub get
+
+# 3. Jalankan pengujian build APK
+flutter build apk --debug
+```
+
+#### Option C: Pengujian Menggunakan Gradle Langsung Dari Sistem
+Jika reviewer ingin menggunakan Gradle global bawaan OS reviewer tanpa wrapper:
+```bash
+cd android
+gradle assembleDebug
+```
+
+---
+
+## ⚙️ CARA SETUP & MENJALANKAN PROYEK (SETUP INSTRUCTIONS)
+
+### 1. Kebutuhan Sistem
+* Flutter SDK (`3.22.0` ke atas / `3.44.4+` direkomendasikan) & Dart SDK (`^3.4.0`)
+* Java Development Kit (JDK 17 atau JDK 21 direkomendasikan untuk Gradle 8.x)
+* Node.js v18+ (jika ingin menjalankan versi Web via Express + Vite)
+
+### 2. Panduan Setup Pertama Kali
+```bash
+# 1. Clone repositori ini
+git clone https://github.com/username/food-recognizer-app.git
+cd food-recognizer-app
+
+# 2. Salin berkas konfigurasi lingkungan
+cp .env.example .env
+
+# 3. Masukkan GEMINI_API_KEY Anda ke berkas .env (Opsional jika menguji versi Web/Gemini Fallback)
+
+# 4. Ambil semua paket dependensi Flutter
+flutter pub get
+```
+
+### 3. Menjalankan & Mem-build Aplikasi
+
+* **Menjalankan di Emulator / Perangkat Android:**
+  ```bash
+  flutter run
+  ```
+
+* **Membuat Berkas APK Debug:**
+  ```bash
+  flutter build apk --debug
+  ```
+
+* **Menjalankan Versi Web Preview (Port 3000):**
+  ```bash
+  npm install
+  npm run dev
+  ```
+
+---
+
 ## 🤵 INFORMASI PENGEMBANG (DEVELOPER CREDENTIALS)
 * **Nama Pembuat:** Muhammad Aiyub (Teungku Meutuwah)
-* **Surel / Kontak:** ceo@ovisito.com
+* **Surel / Kontak:** ceo@ovisitp.com
 * **Peran:** Flutter & On-Device ML Specialist
-* **Dokumentasi Lengkap:** [README_OLD.md](./README_OLD.md) (Memuat detail arsitektur teknis dan panduan pemenuhan lengkap untuk seluruh kriteria submisi Dicoding).
+* **Dokumentasi Arsitektur Lengkap:** [README_OLD.md](./README_OLD.md) (Memuat detail arsitektur teknis dan panduan pemenuhan lengkap untuk seluruh kriteria submisi Dicoding).
 
 ---
 

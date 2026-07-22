@@ -6,7 +6,7 @@ Aplikasi Flutter & Web cerdas yang menggabungkan model **LiteRT (TensorFlow Lite
 
 ## 🤵 INFORMASI PENGEMBANG (DEVELOPER CREDENTIALS)
 * **Nama Pembuat:** Muhammad Aiyub (Teungku Meutuwah)
-* **Surel / Kontak:** ceo@ovisitp.com
+* **Surel / Kontak:** ceo@ovisito.com
 * **Peran:** Flutter & On-Device ML Specialist
 * **Dokumentasi Lengkap:** [README_OLD.md](./README_OLD.md) (Memuat detail arsitektur teknis dan panduan pemenuhan lengkap untuk seluruh kriteria submisi Dicoding).
 
